@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alexander G. Banton — Generative AI Content Creator Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b0d12;
+      --surface: #131720;
+      --surface-2: #191f2c;
+      --border: #252d3f;
+      --text: #f3f5f9;
+      --muted: #9aa5b8;
+      --accent: #f59e0b;
+      --accent-soft: rgba(245, 158, 11, 0.14);
+      --teal: #2dd4bf;
+      --teal-soft: rgba(45, 212, 191, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Bricolage Grotesque', 'DM Sans', sans-serif;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 40px 24px 80px;
+    }
+
+    /* Top bar */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 36px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand-mark {
+      font-weight: 800;
+      font-size: 0.95rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text);
+    }
+
+    .brand-mark span {
+      color: var(--accent);
+    }
+
+    .print-btn {
+      background: var(--accent);
+      color: #0b0d12;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: opacity 0.15s ease, transform 0.15s ease;
+    }
+
+    .print-btn:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #141925 0%, #10141e 100%);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 44px;
+      margin-bottom: 48px;
+    }
+
+    .hero-role {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 16px;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 720px;
+      margin-bottom: 26px;
+    }
+
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .pill {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 999px;
+    }
+
+    /* Section Header */
+    .section-title {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .section-heading {
+      font-size: 1.75rem;
+      font-weight: 800;
+      margin-bottom: 28px;
+      letter-spacing: -0.015em;
+    }
+
+    /* Case Study Card */
+    .case-study {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 32px;
+      margin-bottom: 36px;
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    .case-study.wide {
+      grid-template-columns: 1fr;
+    }
+
+    .visual-wrap {
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #080a0f;
+    }
+
+    .visual-wrap img {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+    }
+
+    .visual-caption {
+      padding: 10px 14px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      background: #0f131b;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .case-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .case-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--teal);
+      background: var(--teal-soft);
+      padding: 3px 10px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+
+    .case-tag {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .case-content h3 {
+      font-size: 1.45rem;
+      font-weight: 800;
+      margin-bottom: 14px;
+      letter-spacing: -0.01em;
+    }
+
+    .block {
+      margin-bottom: 18px;
+    }
+
+    .block:last-child {
+      margin-bottom: 0;
+    }
+
+    .block-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .block p {
+      font-size: 0.93rem;
+      color: #d6dce8;
+    }
+
+    .prompt-box {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.8rem;
+      line-height: 1.55;
+      background: rgba(45, 212, 191, 0.05);
+      border: 1px solid rgba(45, 212, 191, 0.25);
+      padding: 12px 14px;
+      border-radius: 8px;
+      color: #cbd5e1;
+    }
+
+    .copy-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-size: 0.9rem;
+      color: #e2e8f0;
+    }
+
+    .copy-box strong {
+      color: #ffffff;
+    }
+
+    .copy-box .cta-line {
+      margin-top: 8px;
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+
+    .beats {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+    }
+
+    .beats li {
+      background: #0e121a;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-size: 0.86rem;
+      color: #d6dce8;
+    }
+
+    .beats li span {
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--teal);
+      font-weight: 600;
+      margin-right: 8px;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-top: 16px;
+    }
+
+    /* Workflow */
+    .workflow-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-top: 12px;
+      margin-bottom: 48px;
+    }
+
+    .step-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+    }
+
+    .step-num {
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--accent);
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .step-card h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .step-card p {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    footer {
+      text-align: center;
+      padding-top: 28px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    footer strong {
+      color: var(--text);
+    }
+
+    @media (max-width: 860px) {
+      .case-study {
+        grid-template-columns: 1fr;
+      }
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+      .workflow-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .hero {
+        padding: 28px;
+      }
+    }
+
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      body {
+        background: #0b0d12 !important;
+      }
+      .print-btn {
+        display: none !important;
+      }
+      .container {
+        padding: 16px;
+      }
+      .case-study {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div class="brand-mark">ALEXANDER G. BANTON <span>// AI CONTENT PORTFOLIO</span></div>
+      <button class="print-btn" onclick="window.print()">Save as PDF</button>
+    </header>
+
+    <section class="hero">
+      <h1>Turning Creative Briefs into Scroll-Stopping AI Visuals &amp; Copy.</h1>
+      <div class="hero-role">Generative AI Content Creator · Selected Spec Work for D2C &amp; Lifestyle Brands</div>
+      <p>
+        I combine a software &amp; digital product background with generative AI workflows to produce
+        brand-consistent ad visuals, short-form video concepts, and conversion-focused social copy —
+        fast, structured, and free of AI artifacts.
+      </p>
+      <div class="pills">
+        <span class="pill">Prompt Engineering</span>
+        <span class="pill">AI Image &amp; Product Visuals</span>
+        <span class="pill">Paid Social Ad Copy</span>
+        <span class="pill">Short-Form Video Concepts</span>
+        <span class="pill">Brand Style QA</span>
+        <span class="pill">ChatGPT · Midjourney · Firefly · Canva</span>
+      </div>
+    </section>
+
+    <h2 class="section-heading">Featured Campaigns — D2C &amp; Lifestyle Spec Work</h2>
+
+    <!-- Case Study 1 -->
+    <article class="case-study">
+      <div class="visual-wrap">
+        <img src="assets/skincare-serum-ad.jpg" alt="Botanical skincare dropper serum bottle on travertine stone" />
+        <div class="visual-caption">
+          <span>Format: 3:4 / 4:5 Paid Social Static</span>
+          <span>AI Commercial Photo</span>
+        </div>
+      </div>
+      <div class="case-content">
+        <div class="case-meta">
+          <span class="case-num">PROJECT 01</span>
+          <span class="case-tag">D2C Skincare · Meta / Instagram Ad</span>
+        </div>
+        <h3>Botanical Hydration Serum — Morning Ritual Ad</h3>
+
+        <div class="block">
+          <div class="block-label">Creative Brief</div>
+          <p>
+            Create a clean, sunlit studio visual for a D2C skincare brand launching a hydrating botanical serum.
+            Leave clean negative space in the upper third for a bold Meta ad headline overlay.
+          </p>
+        </div>
+
+        <div class="block">
+          <div class="block-label">Prompt Architecture &amp; QA Notes</div>
+          <div class="prompt-box">
+            Unbranded frosted amber glass dropper serum bottle on natural travertine stone pedestal,
+            fresh water droplets, soft olive leaf shadows, warm golden morning side-light,
+            editorial studio photography, shallow depth of field, clean upper negative space for copy,
+            ultra-realistic glass refraction, zero text/logos.
+          </div>
+        </div>
+
+        <div class="block">
+          <div class="block-label">Ready-to-Launch Ad Copy</div>
+          <div class="copy-box">
+            <strong>Hook:</strong> Your 5-step morning routine just got replaced by 3 drops.<br />
+            <strong>Body:</strong> Cold-pressed botanicals + deep hydration that absorbs in seconds —
+            zero sticky residue, just calm, glass-skin glow before your first coffee.<br />
+            <div class="cta-line">Headline: Glow in 3 Drops · CTA: Shop Now</div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Case Study 2 -->
+    <article class="case-study">
+      <div class="visual-wrap">
+        <img src="assets/iced-matcha-ad.jpg" alt="Iced matcha latte with oat milk swirl on oak table" />
+        <div class="visual-caption">
+          <span>Format: 3:4 / 4:5 Social &amp; Reel Cover</span>
+          <span>AI Food &amp; Beverage</span>
+        </div>
+      </div>
+      <div class="case-content">
+        <div class="case-meta">
+          <span class="case-num">PROJECT 02</span>
+          <span class="case-tag">Specialty Beverage · Social Campaign &amp; Reel</span>
+        </div>
+        <h3>Ceremonial Iced Matcha — Afternoon Pick-Me-Up</h3>
+
+        <div class="block">
+          <div class="block-label">Creative Brief</div>
+          <p>
+            Produce an appetizing, cafe-authentic hero visual and 15-second Instagram Reel concept for a
+            modern matcha brand targeting afternoon coffee drinkers looking for crash-free energy.
+          </p>
+        </div>
+
+        <div class="block">
+          <div class="block-label">Prompt Architecture</div>
+          <div class="prompt-box">
+            Frosted glass of iced ceremonial matcha latte swirling with creamy oat milk, crystal-clear
+            ice cubes, cold condensation droplets on glass, warm oak cafe table, soft morning window bokeh,
+            editorial food photography, natural vibrant green tones, crisp texture focus.
+          </div>
+        </div>
+
+        <div class="block">
+          <div class="block-label">15-Second Reel Storyboard &amp; Caption</div>
+          <ul class="beats">
+            <li><span>00–03s</span> Macro pour shot of vivid matcha swirling into iced oat milk. On-screen text: <em>"Still crashing at 3 PM?"</em></li>
+            <li><span>03–09s</span> Quick cuts: whisking foam → ice clink → condensation close-up.</li>
+            <li><span>09–15s</span> Clean hero frame + callout: <em>"Smooth, jitter-free focus in 60 seconds. Link in bio."</em></li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- Case Study 3 -->
+    <article class="case-study wide">
+      <div class="visual-wrap">
+        <img src="assets/headphones-hero.jpg" alt="Matte-black wireless headphones on dark slate desk with warm lamp" />
+        <div class="visual-caption">
+          <span>Format: 16:9 Hero Banner / Video Launch Keyframe</span>
+          <span>AI Cinematic Product Visual</span>
+        </div>
+      </div>
+      <div class="case-content">
+        <div class="case-meta">
+          <span class="case-num">PROJECT 03</span>
+          <span class="case-tag">Consumer Tech · Product Launch Hero &amp; Video Script</span>
+        </div>
+        <h3>Deep-Focus Wireless Headphones — Cinematic Launch Concept</h3>
+
+        <div class="two-col">
+          <div>
+            <div class="block">
+              <div class="block-label">Creative Brief</div>
+              <p>
+                Design a moody, premium 16:9 launch visual and 15-second voiceover script targeting remote
+                professionals, developers, and creatives who work late-night focus sessions.
+              </p>
+            </div>
+            <div class="block">
+              <div class="block-label">Prompt Architecture</div>
+              <div class="prompt-box">
+                Minimalist matte-black wireless headphones resting on textured dark slate desk,
+                brushed-brass desk lamp casting warm amber glow, subtle cool teal rim light,
+                steaming matte coffee mug in soft bokeh, cinematic commercial product photography.
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="block">
+              <div class="block-label">15-Second Launch Voiceover &amp; Ad Copy</div>
+              <div class="copy-box">
+                <strong>VO (00–05s):</strong> "The world gets loud right when your best ideas show up."<br />
+                <strong>VO (05–11s):</strong> "One tap. Active noise cancellation locks out the chaos —
+                leaving just you, your craft, and studio-grade clarity."<br />
+                <strong>VO (11–15s):</strong> "Built for deep work. Reserve yours today."
+                <div class="cta-line">Headline: Silence the Noise. Own the Night. · CTA: Pre-Order Now</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Workflow -->
+    <h2 class="section-heading">Structured AI Creative Production Process</h2>
+    <section class="workflow-grid">
+      <div class="step-card">
+        <div class="step-num">01 / BRIEF</div>
+        <h3>Deconstruct the Goal</h3>
+        <p>Identify target audience, platform specs (4:5, 9:16, 16:9), brand voice, and desired CTA before generating.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">02 / PROMPT</div>
+        <h3>Structured Prompting</h3>
+        <p>Control lighting, lens, negative space, and texture systematically so outputs stay consistent across campaigns.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">03 / QA &amp; EDIT</div>
+        <h3>Zero "AI Slop"</h3>
+        <p>Inspect every image and line of copy for realism, clean edges, brand alignment, and natural phrasing.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">04 / DELIVER</div>
+        <h3>Organized Handoff</h3>
+        <p>Deliver cleanly named assets, editable copy docs, and prompt logs on schedule for fast team iteration.</p>
+      </div>
+    </section>
+
+    <footer>
+      <strong>Alexander G. Banton</strong> · Generative AI Content Creator · Remote (Philippines)
+    </footer>
+  </div>
+</body>
+</html>
