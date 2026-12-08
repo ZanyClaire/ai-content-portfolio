@@ -303,6 +303,47 @@
       margin-top: 16px;
     }
 
+    .live-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .live-link {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      padding: 6px 12px;
+      border-radius: 7px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .live-link:hover {
+      opacity: 0.9;
+    }
+
+    .dual-visuals {
+      display: grid;
+      grid-template-columns: 1.65fr 1fr;
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    .dual-visuals .visual-wrap {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .dual-visuals .visual-wrap img {
+      flex: 1;
+      object-fit: cover;
+    }
+
     /* Workflow */
     .workflow-grid {
       display: grid;
@@ -354,7 +395,7 @@
       .case-study {
         grid-template-columns: 1fr;
       }
-      .two-col {
+      .two-col, .dual-visuals {
         grid-template-columns: 1fr;
       }
       .workflow-grid {
@@ -395,25 +436,80 @@
 
     <section class="hero">
       <h1>Turning Creative Briefs into Scroll-Stopping AI Visuals &amp; Copy.</h1>
-      <div class="hero-role">Generative AI Content Creator · Selected Spec Work for D2C &amp; Lifestyle Brands</div>
+      <div class="hero-role">Generative AI Content Creator · Live AI Channel &amp; D2C Spec Campaigns</div>
       <p>
-        I combine a software &amp; digital product background with generative AI workflows to produce
-        brand-consistent ad visuals, short-form video concepts, and conversion-focused social copy —
-        fast, structured, and free of AI artifacts.
+        I run an active AI-assisted short-form video channel (<strong>Student Life Animated</strong>) and
+        build generative AI workflows for D2C brands — turning creative briefs into consistent character worlds,
+        scroll-stopping ad visuals, short-form video scripts, and conversion-focused social copy.
       </p>
       <div class="pills">
         <span class="pill">Prompt Engineering</span>
+        <span class="pill">AI Video &amp; Character Consistency</span>
         <span class="pill">AI Image &amp; Product Visuals</span>
         <span class="pill">Paid Social Ad Copy</span>
-        <span class="pill">Short-Form Video Concepts</span>
-        <span class="pill">Brand Style QA</span>
-        <span class="pill">ChatGPT · Midjourney · Firefly · Canva</span>
+        <span class="pill">AI Voiceover &amp; Retention Pacing</span>
+        <span class="pill">ChatGPT · Veo / Flow · Midjourney · Firefly · Canva</span>
       </div>
     </section>
 
-    <h2 class="section-heading">Featured Campaigns — D2C &amp; Lifestyle Spec Work</h2>
+    <h2 class="section-heading">Featured Work — Live AI Channel &amp; D2C Campaigns</h2>
 
-    <!-- Case Study 1 -->
+    <!-- Case Study 0 (Live Channel) -->
+    <article class="case-study wide">
+      <div class="dual-visuals">
+        <div class="visual-wrap">
+          <img src="assets/student-life-banner.jpg" alt="Student Life Animated 16:9 YouTube and Facebook brand banner" />
+          <div class="visual-caption">
+            <span>Format: 16:9 Brand Banner</span>
+            <span>Live AI Channel Identity</span>
+          </div>
+        </div>
+        <div class="visual-wrap">
+          <img src="assets/student-life-character.png" alt="Alex mascot full-body character consistency reference for Google Flow Veo 3.1" />
+          <div class="visual-caption">
+            <span>Format: 1:1 Character Sheet</span>
+            <span>Veo 3.1 / Flow Reference</span>
+          </div>
+        </div>
+      </div>
+      <div class="case-content">
+        <div class="case-meta">
+          <span class="case-num">PROJECT 01 · LIVE CHANNEL</span>
+          <span class="case-tag">YouTube Shorts · Facebook Reels · TikTok</span>
+        </div>
+        <h3>Student Life Animated (@StudentLifeAnimated) — End-to-End AI Video Channel</h3>
+
+        <div class="two-col">
+          <div>
+            <div class="block">
+              <div class="block-label">Real Production Scope</div>
+              <p>
+                Built and run an original AI-assisted 2.5D animated storytelling channel producing <strong>10+ short-form episodes</strong>
+                for YouTube Shorts, Facebook Reels, and TikTok — complete with custom brand identity, mascot design,
+                9:16 &amp; 16:9 thumbnails, and platform-tailored captions.
+              </p>
+              <div class="live-links">
+                <a class="live-link" href="https://www.youtube.com/@StudentLifeAnimated" target="_blank">YouTube: @StudentLifeAnimated ↗</a>
+                <a class="live-link" href="https://www.facebook.com/share/1KGiDEbL38/" target="_blank">Facebook Page ↗</a>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="block">
+              <div class="block-label">AI Pipeline &amp; Brand Consistency System</div>
+              <ul class="beats">
+                <li><span>CONSISTENCY</span> Built clean full-body character references for Google Flow (Veo 3.1) + organic in-world shirt branding for clean cross-platform masters.</li>
+                <li><span>AUDIO &amp; VOICE</span> Configured bilingual AI voiceover profiles (English + Taglish) with tight silence trimming and layered SFX (~8 SFX / 10s).</li>
+                <li><span>RETENTION</span> Structured scripts around ~2-second visual refreshes and high-motion beats engineered for Reels &amp; Shorts retention.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Case Study 2 -->
     <article class="case-study">
       <div class="visual-wrap">
         <img src="assets/skincare-serum-ad.jpg" alt="Botanical skincare dropper serum bottle on travertine stone" />
@@ -424,7 +520,7 @@
       </div>
       <div class="case-content">
         <div class="case-meta">
-          <span class="case-num">PROJECT 01</span>
+          <span class="case-num">PROJECT 02</span>
           <span class="case-tag">D2C Skincare · Meta / Instagram Ad</span>
         </div>
         <h3>Botanical Hydration Serum — Morning Ritual Ad</h3>
@@ -470,7 +566,7 @@
       </div>
       <div class="case-content">
         <div class="case-meta">
-          <span class="case-num">PROJECT 02</span>
+          <span class="case-num">PROJECT 03</span>
           <span class="case-tag">Specialty Beverage · Social Campaign &amp; Reel</span>
         </div>
         <h3>Ceremonial Iced Matcha — Afternoon Pick-Me-Up</h3>
@@ -514,7 +610,7 @@
       </div>
       <div class="case-content">
         <div class="case-meta">
-          <span class="case-num">PROJECT 03</span>
+          <span class="case-num">PROJECT 04</span>
           <span class="case-tag">Consumer Tech · Product Launch Hero &amp; Video Script</span>
         </div>
         <h3>Deep-Focus Wireless Headphones — Cinematic Launch Concept</h3>
